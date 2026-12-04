@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>مشاريعي — إدارة المشاريع والملاحظات</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+ <script src="./workspace.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">م</span><span>مساحة<span class="brand-light"> عملك</span></span></div>
+      <div class="side-label">مساحة العمل</div>
+      <button class="nav-item active" id="allProjects"><span class="nav-icon">▦</span> كل المشاريع <span class="nav-count" id="projectCount">0</span></button>
+      <div class="side-heading"><span>مشاريعي</span><button class="icon-button add-project-side" aria-label="إضافة مشروع" title="إضافة مشروع">＋</button></div>
+      <div class="project-list" id="projectList"></div>
+      <div class="sidebar-bottom"><span class="avatar">م</span><div><strong>مساحة شخصية</strong><small>بياناتك محفوظة على جهازك</small></div></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumb"><span>مساحة العمل</span><span class="crumb-sep">/</span><strong id="crumbTitle">كل المشاريع</strong></div>
+        <div class="top-actions"><button id="codexModeBtn" class="button quiet">⌘ <span>Codex Workspace</span></button><label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن مشروع أو ملاحظة…" aria-label="ابحث عن مشروع أو ملاحظة"></label><button id="newProjectBtn" class="button primary">＋ <span>مشروع جديد</span></button></div>
+      </header>
+      <section class="content" id="content"></section>
+      <section id="codexWorkspace" class="codex-workspace hidden" aria-label="Codex Workspace">
+        <div class="codex-toolbar">
+          <div><div class="eyebrow">بيئة تطوير محلية وآمنة</div><h1>Codex Workspace</h1><p>افتح مشروعاً، تحدث مع Codex، وراجع تغييرات الملفات قبل اعتمادها.</p></div>
+          <div class="codex-toolbar-actions"><span id="codexStatus" class="status-pill"><i></i> غير متصل</span><button id="openWorkspaceBtn" class="button primary">▰ <span>Open Folder</span></button></div>
+        </div>
+        <div id="workspaceTabs" class="workspace-tabs" aria-label="المشاريع المفتوحة"></div>
+        <div class="codex-columns">
+          <aside class="explorer-column">
+            <div class="pane-title"><div><small>مساحات العمل</small><strong>مشاريعي</strong></div><button id="addWorkspaceBtn" class="icon-button" aria-label="فتح مشروع" title="فتح مشروع">＋</button></div>
+            <div id="workspaceList" class="workspace-list"></div>
+            <div class="pane-title explorer-title"><div><small>الملفات</small><strong id="explorerRootName">مستكشف الملفات</strong></div><button id="refreshFilesBtn" class="icon-button" aria-label="تحديث الملفات" title="تحديث">↻</button></div>
+            <div id="fileExplorer" class="file-explorer"><div class="pane-empty">افتح مجلداً لعرض الملفات.</div></div>
+            <div id="filePreview" class="file-preview hidden"></div>
+          </aside>
+          <section class="chat-column" id="codexChatColumn">
+            <header class="chat-heading"><div><strong id="chatWorkspaceName">اختر مساحة عمل</strong><small id="chatWorkspacePath">المحادثات والتعديلات محفوظة لكل مشروع</small></div><button id="connectCodexBtn" class="button quiet" disabled>اتصال بـ Codex</button></header>
+            <div id="codexLoginGate" class="codex-login hidden" role="status">
+              <div class="codex-login-card">
+                <div class="codex-login-brand"><span class="codex-login-mark">⌘</span><div><strong>OpenAI</strong><small>CODEX</small></div></div>
+                <h2>سجّل الدخول لمتابعة Codex</h2>
+                <p>سنفتح صفحة تسجيل الدخول الرسمية. استخدم حساب ChatGPT نفسه، واختر Google إذا كان حسابك مسجلاً به.</p>
+                <button id="codexLoginBtn" class="button primary">تسجيل الدخول باستخدام ChatGPT</button>
+                <small id="codexLoginStatus">لن نطلب كلمة مرورك داخل التطبيق.</small>
+              </div>
+            </div>
+            <div id="chatMessages" class="chat-messages"><div class="welcome-card"><div class="welcome-mark">⌘</div><h2>طوّر مشروعك مع Codex</h2><p>افتح مجلداً للبدء. سيعمل Codex داخل مساحة العمل المحددة فقط.</p></div></div>
+            <div class="chat-composer"><textarea id="messageInput" placeholder="اطلب من Codex فهم المشروع أو تنفيذ تغيير…" aria-label="رسالة إلى Codex" disabled rows="3"></textarea><div class="composer-footer"><small>تغييرات الملفات تُسجّل للمراجعة · الأوامر تتطلب موافقتك</small><div><button id="stopCodexBtn" class="button danger-button hidden" disabled>■ إيقاف</button><button id="sendMessageBtn" class="button primary" disabled>إرسال ↑</button></div></div></div>
+            <section class="terminal-pane">
+              <header class="terminal-heading"><div><span class="terminal-symbol">›_</span><strong>Terminal</strong><small id="terminalCwd">يفتح داخل مساحة العمل</small></div><button id="clearTerminalBtn" class="icon-button" title="مسح الطرفية" aria-label="مسح الطرفية">⌫</button></header>
+              <pre id="terminalOutput" class="terminal-output" aria-live="polite">اختر مساحة عمل لبدء استخدام الطرفية.</pre>
+              <form id="terminalForm" class="terminal-form"><span>❯</span><input id="terminalInput" autocomplete="off" spellcheck="false" placeholder="اكتب أمراً…" disabled><button type="submit" class="button quiet" disabled id="runTerminalBtn">تشغيل</button></form>
+            </section>
+          </section>
+          <aside class="review-column"><div class="pane-title"><div><small>مراجعة التعديلات</small><strong>التغييرات</strong></div><span id="changeCount" class="change-count">0</span></div><div id="changesList" class="changes-list"><div class="pane-empty">ستظهر تغييرات Codex هنا بعد انتهاء المهمة.</div></div><div class="review-actions hidden" id="reviewActions"><button id="rejectChangesBtn" class="button quiet">رفض التغييرات</button><button id="acceptChangesBtn" class="button primary">قبول التغييرات</button></div></aside>
+        </div>
+      </section>
+      <footer class="footer"><span><i></i> كل التغييرات محفوظة تلقائياً</span><span>خصوصيتك أولويتنا · التخزين محلي</span></footer>
+    </main>
+  </div>
+  <dialog id="projectDialog" class="dialog">
+    <form method="dialog" id="projectForm">
+      <div class="dialog-title"><div><small>مساحة عمل جديدة</small><h2>أضف مشروعاً</h2></div><button class="icon-button close-dialog" aria-label="إغلاق">×</button></div>
+      <label class="field-label" for="projectName">اسم المشروع</label><input id="projectName" class="text-input" maxlength="60" placeholder="مثال: تجديد المنزل" required>
+      <label class="field-label" for="projectDescription">وصف مختصر <span>اختياري</span></label><textarea id="projectDescription" class="text-input" rows="3" maxlength="180" placeholder="ما الذي تريد إنجازه؟"></textarea>
+      <div class="dialog-actions"><button type="button" class="button quiet close-dialog">إلغاء</button><button type="submit" class="button primary">إنشاء المشروع</button></div>
+    </form>
+  </dialog>
+  <dialog id="approvalDialog" class="dialog approval-dialog">
+    <div class="dialog-title"><div><small>طلب موافقة Codex</small><h2 id="approvalTitle">يتطلب هذا الإجراء موافقتك</h2></div><button id="closeApprovalBtn" class="icon-button" aria-label="إغلاق">×</button></div>
+    <p id="approvalDescription" class="approval-description"></p><pre id="approvalDetails" class="approval-details"></pre>
+    <div class="dialog-actions"><button id="declineApprovalBtn" class="button quiet">رفض</button><button id="acceptApprovalBtn" class="button primary">موافقة وتنفيذ</button></div>
+  </dialog>
+  <dialog id="terminalApprovalDialog" class="dialog approval-dialog">
+    <div class="dialog-title"><div><small>تأكيد تنفيذ الأمر</small><h2>سيعمل داخل مساحة العمل</h2></div><button id="cancelTerminalApprovalBtn" class="icon-button" aria-label="إلغاء">×</button></div>
+    <p class="approval-description">راجع الأمر قبل تشغيله. الطرفية لا تعمل إلا في المجلد المفتوح، وتطلب التأكيد لكل أمر.</p><pre id="terminalApprovalCommand" class="approval-details ltr"></pre>
+    <div class="dialog-actions"><button id="denyTerminalCommandBtn" class="button quiet">إلغاء</button><button id="confirmTerminalCommandBtn" class="button primary">تشغيل الأمر</button></div>
+  </dialog>
+</body>
+</html>

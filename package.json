@@ -1,0 +1,10 @@
+{
+  "name": "project-notes",
+  "private": true,
+  "version": "1.0.3",
+  "description": "مدير المشاريع والملاحظات",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "tauri": "cargo tauri"
+  }
+}
